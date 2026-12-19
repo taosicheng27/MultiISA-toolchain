@@ -1,0 +1,24 @@
+{
+  "isa": "LinxISA",
+  "profile": "v0.58",
+  "version": "0.58.7",
+  "instruction_count": 794,
+  "instruction_lengths_bits": [16, 32, 48, 64],
+  "forms": {
+    "scalar": 473,
+    "command": 105,
+    "tile": 119,
+    "extension_reservations": 50
+  },
+  "later_profile": {
+    "version": "0.59.2",
+    "html_reference_forms": 1306,
+    "tile_operations": 119
+  },
+  "sources": [
+    "https://github.com/LinxISA/linx-isa/tree/main/isa",
+    "https://github.com/LinxISA/linx-isa/blob/main/isa/v0.58/meta.json",
+    "https://github.com/LinxISA/linx-isa/blob/main/isa/README.md",
+    "https://github.com/LinxISA/linx-isa/tree/main/docs/architecture/isa-manual"
+  ]
+}

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    env:
+      LC_ALL: C
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gcc make libc6-dev binutils libasan8 libubsan1 python3 diffutils file
+
+      - name: Clean build with zero-warning gate
+        run: |
+          make clean
+          make -j"$(nproc)" CFLAGS="-std=c17 -O2 -g -Wall -Wextra -Werror -Wno-unused-parameter -Wno-unused-function -MMD -MP" all
+
+      - name: Run full CI pipeline and LinxISA gap audit (LC_ALL=C)
+        run: |
+          make linxisa-gap
+          make ci
+
+      - name: Run ASan and UBSan full regression suite
+        run: make asan-test
+
+      - name: Upload release package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiisa-toolchain-dist
+          path: |
+            dist/*.tar.gz
+            dist/SHA256SUMS

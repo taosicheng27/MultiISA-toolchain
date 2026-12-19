@@ -1,0 +1,26 @@
+# 构建产物
+/build/
+/logs/
+/dist/
+/releases/
+
+# 测试生成的报告（手写文档与基线数据仍受版本管理）
+/docs/CRT_TEST.md
+/docs/GCC_ADVANCED.md
+/docs/GCC_COMPAT.md
+/docs/ISA_COVERAGE.md
+/docs/LINXISA_COMPLETENESS.md
+/docs/LINXISA_OFFICIAL_GAP.md
+/docs/MYRELF2_TEST.md
+/docs/MYRELF3_TEST.md
+/docs/MYRELF4_TEST.md
+/docs/MYRELF_TEST.md
+/docs/RELEASE_TEST.md
+/docs/RUNTIME_LIB.md
+/docs/SANITIZER_TEST.md
+/docs/TEST_REPORT.md
+
+# 测试源在 tests/ 顶层生成的预处理/汇编/目标中间文件
+/tests/*.i
+/tests/*.o
+/tests/*.s

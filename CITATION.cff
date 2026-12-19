@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use MultiISA-toolchain in teaching or academic research, please cite it as below."
+type: software
+title: "MultiISA-toolchain: A Self-Contained Educational C17 Cross-Compilation Toolchain and Simulator Suite"
+version: 0.7.0
+date-released: "2026-12-19"
+license: BSD-3-Clause
+repository-code: "https://github.com/taosicheng27/MultiISA-toolchain"
+authors:
+  - name: "taosicheng"
+keywords:
+  - compiler
+  - assembler
+  - linker
+  - simulator
+  - cross-toolchain
+  - x86-64
+  - aarch64
+  - riscv64
+  - loongarch64
+  - linxisa
